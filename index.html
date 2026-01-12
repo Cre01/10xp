@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Georgia', serif; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0b1f2a, #132f3a, #1e4656);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #f5f5f5;
+      overflow: hidden;
+    }
+
+    .closed-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border-radius: 26px;
+      padding: 60px 50px;
+      text-align: center;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      animation: fadeIn 2s ease;
+      transition: transform 0.4s ease;
+    }
+
+    .closed-card:hover { transform: scale(1.03); }
+
+    .closed-card p {
+      letter-spacing: 1.5px;
+      opacity: 0.9;
+    }
+
+    .card {
+      display: none;
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(14px);
+      border-radius: 24px;
+      padding: 45px;
+      max-width: 760px;
+      width: 92%;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45);
+      animation: fadeIn 2.5s ease;
+    }
+
+    .card p {
+      line-height: 1.9;
+      font-size: 1.08rem;
+      margin-bottom: 22px;
+      opacity: 0;
+      animation: appear 1.2s forwards;
+    }
+
+    .card p:nth-of-type(1) { animation-delay: 0.6s; }
+    .card p:nth-of-type(2) { animation-delay: 1.6s; }
+    .card p:nth-of-type(3) { animation-delay: 2.8s; }
+    .card p:nth-of-type(4) { animation-delay: 4s; }
+    .card p:nth-of-type(5) { animation-delay: 5.2s; }
+    .card p:nth-of-type(6) { animation-delay: 6.4s; }
+    .card p:nth-of-type(7) { animation-delay: 7.6s; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes appear { to { opacity: 1; } }
+
+    .heart {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: rgba(255, 120, 170, 0.75);
+      transform: rotate(45deg);
+      animation: float 7s linear infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: inherit;
+      border-radius: 50%;
+    }
+
+    .heart::before { top: -6px; left: 0; }
+    .heart::after { left: -6px; top: 0; }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(45deg); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(-130vh) rotate(45deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="closed-card" onclick="openCard()">
+    <p>Tap to open</p>
+  </div>
+
+  <div class="card" id="openCard">
+
+    <p>I’ve been sitting with my thoughts, trying to convince myself that silence would be the right thing to do. But the truth is, staying quiet felt heavier than speaking, and my heart wouldn’t let me leave without saying this.</p>
+
+    <p>I know myself well enough to know that if I didn’t try one last time  not to pressure you, not to trap you in emotions  but simply to be honest… regret would slowly eat me alive.</p>
+
+    <p>Meeting you changed something in me. Your presence felt gentle, pure, and rare. The way you spoke, the way you listened, the calm I felt around you it all meant more to me than you probably realize.</p>
+
+    <p>What I felt wasn’t a passing feeling or a moment of excitement. It was something deeper, something sincere. I didn’t choose to feel this it just happened, naturally, and quietly, and it stayed.</p>
+
+    <p>When I told you about my situation and my fears, it wasn’t because I wasn’t serious about you. It was because I cared too much to lie, too much to build something on uncertainty and risk hurting you later. Protecting your heart mattered more to me than holding onto you selfishly.</p>
+
+    <p>I understand why you stepped back. I truly do. And if this is where our paths pause or end, I will respect it fully. I just need you to know that you were never a small moment to me  you mattered, deeply.</p>
+
+    <p>This is me trying once more, gently, honestly because some people come into our lives and leave a mark that deserves to be acknowledged.</p>
+
+  </div>
+
+  <script>
+    function openCard() {
+      document.querySelector('.closed-card').style.display = 'none';
+      document.getElementById('openCard').style.display = 'block';
+    }
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 5 + Math.random() * 5 + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 9000);
+    }
+
+    setInterval(createHeart, 500);
+  </script>
+
+</body>
+</html>
